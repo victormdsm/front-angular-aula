@@ -17,6 +17,7 @@
                 <th scope="col">cpf</th>
                 <th scope="col">Nascimento</th>
                 <th scope="col">Email</th>
+                <th scope="col">Ações</th>
               </tr>
             </thead>
             <tbody>
@@ -26,6 +27,10 @@
                 <td>{{ pessoa.cpf }}</td>
                 <td>{{ pessoa.dataNascimento}}</td>
                 <td>{{ pessoa.email }}</td>
+                <td>
+                    <button type="button" class="btn btn-warning ms-2" data-mdb-ripple-init [routerLink]="[`/principal/pessoas/${pessoa.id}`, pessoa]">Atualizar</button>
+                    <button type="button" class="btn btn-danger ms-2" data-mdb-ripple-init (click)="deletar(pessoa.id)">Excluir</button>
+                </td>
               </tr>
               }
             </tbody>

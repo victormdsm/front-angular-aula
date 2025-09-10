@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Pessoa } from '../../../models/pessoa';
+import { PessoasService } from '../../../services/pessoas.service';
 
 
 @Component({
@@ -13,27 +14,32 @@ export class PessoaslistComponent {
 
   lista: Pessoa[] = [];
 
+  pessoasService = inject(PessoasService);
+
   constructor() {
-    const p1 = new Pessoa();
-    p1.nome = "Victor";
-    p1.cpf = "123.456.789-00";
-    p1.dataNascimento = new Date(2000, 1, 1);
-    p1.email = "victor@example.com";
-
-    const p2 = new Pessoa();
-    p2.nome = "Roberto";
-    p2.cpf = "123.456.789-00";
-    p2.dataNascimento = new Date(2000, 2, 1);
-    p2.email = "roberto@example.com";
-
-    const p3 = new Pessoa();
-    p3.nome = "Jorge";
-    p3.cpf = "123.456.789-00";
-    p3.dataNascimento = new Date(2000, 3, 1);
-    p3.email = "jorge@example.com";
-
-    this.lista.push(p1);
-    this.lista.push(p2);
-    this.lista.push(p3);
+    this.findAll();
   }
+
+  findAll() { 
+    this.pessoasService.findAll().subscribe({
+      next: lista => {
+        this.lista = lista;
+      }, error : err =>{
+        alert('Erro ao buscar pessoas: ' + err.message);
+      }
+    });
+  }
+
+    deletar(id: number) {
+      if (confirm('Tem certeza que deseja deletar essa pessoa?')) {
+        this.pessoasService.delete(id).subscribe({
+          next: () => {
+            alert('Pessoa deletada com sucesso!');
+            this.findAll();
+          } , error: err => {
+            alert('Erro ao deletar pessoa: ' + err.message);
+          }
+        });
+     }
+    }
 }

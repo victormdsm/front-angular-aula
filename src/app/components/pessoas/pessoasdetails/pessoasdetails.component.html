@@ -3,28 +3,34 @@
     <div class="col-lg-12">
       <div class="card">
         <div class="card-body">
-          <form [formGroup]="form">
+          <form #form="ngForm">
             <div class="row">
               <div class="col">
-                <!-- Nome -->
                 <mdb-form-control>
-                  <input mdbInput formControlName="nome" type="text" id="nome" class="form-control" />
+                  <input
+                    [(ngModel)]="pessoa.nome"
+                    name="nome"
+                    type="text"
+                    id="nome"
+                    class="form-control"
+                    required
+                  />
                   <label mdbLabel class="form-label" for="nome">Nome</label>
                 </mdb-form-control>
-                @if (form.get('nome')?.invalid && form.get('nome')?.touched) {
-                  <div class="text-danger small mt-1">Nome é obrigatório</div>
-                }
               </div>
 
               <div class="col">
-                <!-- Email -->
                 <mdb-form-control>
-                  <input mdbInput formControlName="email" type="email" id="email" class="form-control" />
+                  <input
+                    [(ngModel)]="pessoa.email"
+                    name="email"
+                    type="email"
+                    id="email"
+                    class="form-control"
+                    required
+                  />
                   <label mdbLabel class="form-label" for="email">Email</label>
                 </mdb-form-control>
-                @if (form.get('email')?.invalid && form.get('email')?.touched) {
-                  <div class="text-danger small mt-1">Email inválido</div>
-                }
               </div>
             </div>
 
@@ -32,31 +38,45 @@
 
             <div class="row">
               <div class="col">
-                <!-- Data de nascimento -->
                 <mdb-form-control>
-                  <input mdbInput formControlName="dataNascimento" type="date" id="dataDeNascimento" class="form-control" />
+                  <input
+                    mdbInput
+                    [(ngModel)]="pessoa.dataNascimento"
+                    name="dataNascimento"
+                    type="date"
+                    id="dataDeNascimento"
+                    class="form-control"
+                    required
+                  />
                   <label mdbLabel class="form-label" for="dataDeNascimento">Data de nascimento</label>
                 </mdb-form-control>
-                @if (form.get('dataNascimento')?.invalid && form.get('dataNascimento')?.touched) {
-                  <div class="text-danger small mt-1">Data obrigatória</div>
-                }
               </div>
 
               <div class="col">
-                <!-- CPF -->
                 <mdb-form-control>
-                  <input mdbInput formControlName="cpf" type="text" id="cpf" class="form-control" />
+                  <input
+                    mdbInput
+                    [(ngModel)]="pessoa.cpf"
+                    name="cpf"
+                    type="text"
+                    id="cpf"
+                    class="form-control"
+                    required
+                    pattern="\d{3}\.?\d{3}\.?\d{3}-?\d{2}"
+                  />
                   <label mdbLabel class="form-label" for="cpf">CPF</label>
                 </mdb-form-control>
-                @if (form.get('cpf')?.invalid && form.get('cpf')?.touched) {
-                  <div class="text-danger small mt-1">CPF inválido</div>
-                }
               </div>
             </div>
 
             <div class="row mt-4">
               <div class="col text-end">
-                <button type="button" class="btn btn-primary" (click)="salvar()" [disabled]="form.invalid">
+                <button
+                  type="button"
+                  class="btn btn-primary"
+                  (click)="salvar()"
+                  [disabled]="form.invalid"
+                >
                   Salvar
                 </button>
               </div>
